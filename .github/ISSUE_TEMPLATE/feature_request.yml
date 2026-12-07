@@ -1,0 +1,33 @@
+name: Feature request
+description: Propose a new capability or a change in behavior.
+labels: ["enhancement"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Please describe the problem first. We agree on an approach in the issue before a pull request; see [CONTRIBUTING.md](https://github.com/sirmacik/pi-acp-harness/blob/main/CONTRIBUTING.md).
+  - type: textarea
+    id: problem
+    attributes:
+      label: Problem
+      description: What are you trying to do, and what stops you today?
+    validations:
+      required: true
+  - type: textarea
+    id: proposal
+    attributes:
+      label: Proposed solution
+      description: The behavior, tool parameter, or configuration you would like.
+    validations:
+      required: true
+  - type: textarea
+    id: alternatives
+    attributes:
+      label: Alternatives considered
+  - type: checkboxes
+    id: security
+    attributes:
+      label: Security properties
+      description: See the rules in CONTRIBUTING.md that must not regress.
+      options:
+        - label: This proposal keeps the clean-room reviewer packet, project trust gating, built-in agent names, and state confinement intact.
