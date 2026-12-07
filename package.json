@@ -1,0 +1,70 @@
+{
+  "name": "@sirmacik/pi-acp-harness",
+  "version": "0.2.0",
+  "description": "The all-access ACP harness for Pi: orchestrate Claude Code, Codex, Antigravity (agy), Mistral Vibe, Pi, and Goose over ACP using your existing CLI subscriptions.",
+  "type": "module",
+  "main": "index.js",
+  "license": "Apache-2.0",
+  "homepage": "https://github.com/sirmacik/pi-acp-harness#readme",
+  "bugs": {
+    "url": "https://github.com/sirmacik/pi-acp-harness/issues"
+  },
+  "author": "Marcin Karpezo <wioo@wioo.waw.pl> (https://github.com/sirmacik)",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/sirmacik/pi-acp-harness.git"
+  },
+  "engines": {
+    "node": ">=22.19.0"
+  },
+  "os": [
+    "linux",
+    "darwin"
+  ],
+  "keywords": [
+    "pi-package",
+    "pi-extension",
+    "acp",
+    "agent-client-protocol",
+    "claude-code",
+    "codex",
+    "multi-agent",
+    "pair-programming",
+    "code-review",
+    "antigravity",
+    "agy",
+    "mistral-vibe",
+    "goose",
+    "ai-agents",
+    "subagents"
+  ],
+  "files": [
+    "index.js",
+    "src/",
+    "README.md",
+    "LICENSE"
+  ],
+  "pi": {
+    "extensions": [
+      "./index.js"
+    ],
+    "image": "https://raw.githubusercontent.com/sirmacik/pi-acp-harness/main/assets/demo-overview.png",
+    "video": "https://raw.githubusercontent.com/sirmacik/pi-acp-harness/main/assets/demo.mp4"
+  },
+  "scripts": {
+    "test": "node --test \"test/*.test.js\"",
+    "test:real-pi": "node test/real-pi/lifecycle-driver.mjs && node test/real-pi/hot-reload-driver.mjs"
+  },
+  "dependencies": {
+    "@agentclientprotocol/sdk": "^1.5.1",
+    "jiti": "^2.7.0",
+    "zod": "^3.25.0 || ^4.0.0"
+  },
+  "devDependencies": {
+    "typebox": ">=1.1.33 <2"
+  },
+  "peerDependencies": {
+    "@earendil-works/pi-coding-agent": ">=1.4.0 <2",
+    "typebox": ">=1.1.33 <2"
+  }
+}

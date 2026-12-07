@@ -1,0 +1,8 @@
+node_modules/
+.DS_Store
+.pi-board.bin
+.pi-dispatch/
+delivery/
+drafts/
+PLAN.md
+*.log
