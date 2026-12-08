@@ -2,7 +2,7 @@
 
 Notable changes to this project live here. Format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
-## [Unreleased]
+## [0.2.1] - 2026-12-08
 
 ### Fixed
 
@@ -30,4 +30,5 @@ First public npm release as `@sirmacik/pi-acp-harness`.
 - Linux and macOS support on Node.js 22.19.0 or later.
 - Documentation split into a concise [README](README.md) landing page, [reference](docs/reference.md), and [troubleshooting](docs/troubleshooting.md).
 
+[0.2.1]: https://github.com/sirmacik/pi-acp-harness/compare/v0.2.0...v0.2.1
 [0.2.0]: https://github.com/sirmacik/pi-acp-harness/releases/tag/v0.2.0
