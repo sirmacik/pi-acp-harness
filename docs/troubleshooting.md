@@ -32,6 +32,6 @@ Error messages and symptoms, with cause and fix. See the [Reference](reference.m
 
 ## Reload behavior
 
-After that one-time restart, `/reload` loads edits under `src/`. Edits to `index.js` still need a full Pi restart, and named exports from `index.js` stay bound to the first load.
+After that one-time restart, `/reload` loads edits under `src/`. When `index.js` is imported as native ESM (dev/CI checkouts with `node_modules/typebox`), edits to `index.js` need a full Pi restart, and named exports from `index.js` stay bound to the first load.
 
 Wait for live workers before `/reload` because reloading cancels them. Pending review todos from an earlier process remain visible until you call `dispatch_status({ runId })` with that run's id.
