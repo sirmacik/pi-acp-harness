@@ -51,5 +51,7 @@ jobs:
             }' "$(npm --version)"
       - run: npm ci
       - run: npm test
+      - name: Pack the package and import the tarball
+        run: bash scripts/check-packed-install.sh
       # Authenticates through OIDC Trusted Publishing; no NPM_TOKEN secret is used.
       - run: npm publish

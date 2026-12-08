@@ -2,6 +2,12 @@
 
 Notable changes to this project live here. Format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [Unreleased]
+
+### Fixed
+
+- Declare `typebox` in `dependencies` instead of `peerDependencies` so `pi install` from GitHub or npm resolves it without relying on Pi's outer `jiti` aliases.
+
 ## [0.2.0] - 2026-12-08
 
 First public npm release as `@sirmacik/pi-acp-harness`.

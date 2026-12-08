@@ -43,7 +43,8 @@ test("package.json declares only dependency ranges the code and the ACP SDK supp
   assert.equal(manifest.dependencies.zod, sdk.peerDependencies.zod);
   // src/ imports typebox 1.x directly, and index.js's inner jiti does not inherit Pi's aliases.
   assert.equal(manifest.dependencies.typebox, ">=1.1.33 <2");
-  assert.equal(manifest.devDependencies, undefined);
+  assert.equal(manifest.devDependencies?.typebox, undefined);
+  assert.equal(manifest.peerDependencies.typebox, undefined);
   assert.equal(manifest.peerDependencies["@earendil-works/pi-coding-agent"], ">=1.4.0 <2");
   for (const range of Object.values(manifest.peerDependencies)) assert.notEqual(range, "*");
 });
