@@ -36,7 +36,7 @@ jobs:
           dir="$(mktemp -d)"
           cd "$dir"
           npm init -y >/dev/null
-          npm install --no-audit --no-fund "$tarball"
+          npm install --omit=peer --no-audit --no-fund "$tarball"
           node --input-type=module -e '
             const entry = await import("@sirmacik/pi-acp-harness");
             const tools = [];

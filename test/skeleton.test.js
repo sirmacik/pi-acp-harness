@@ -41,9 +41,9 @@ test("package.json declares only dependency ranges the code and the ACP SDK supp
   const sdk = JSON.parse(readFileSync(join(root, "node_modules", "@agentclientprotocol", "sdk", "package.json"), "utf8"));
   // zod is only there for the SDK, so its range is the SDK's peer range.
   assert.equal(manifest.dependencies.zod, sdk.peerDependencies.zod);
-  // src/ imports typebox 1.x (`import { Type } from "typebox"`), and Pi is tested on 1.x.
-  assert.equal(manifest.peerDependencies.typebox, ">=1.1.33 <2");
-  assert.equal(manifest.devDependencies.typebox, manifest.peerDependencies.typebox);
+  // src/ imports typebox 1.x directly, and index.js's inner jiti does not inherit Pi's aliases.
+  assert.equal(manifest.dependencies.typebox, ">=1.1.33 <2");
+  assert.equal(manifest.devDependencies, undefined);
   assert.equal(manifest.peerDependencies["@earendil-works/pi-coding-agent"], ">=1.4.0 <2");
   for (const range of Object.values(manifest.peerDependencies)) assert.notEqual(range, "*");
 });

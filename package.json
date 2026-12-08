@@ -61,13 +61,10 @@
   "dependencies": {
     "@agentclientprotocol/sdk": "^1.5.1",
     "jiti": "^2.7.0",
+    "typebox": ">=1.1.33 <2",
     "zod": "^3.25.0 || ^4.0.0"
   },
-  "devDependencies": {
-    "typebox": ">=1.1.33 <2"
-  },
   "peerDependencies": {
-    "@earendil-works/pi-coding-agent": ">=1.4.0 <2",
-    "typebox": ">=1.1.33 <2"
+    "@earendil-works/pi-coding-agent": ">=1.4.0 <2"
   }
 }
