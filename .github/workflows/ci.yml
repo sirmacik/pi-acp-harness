@@ -19,6 +19,11 @@ jobs:
         os: [ubuntu-latest, macos-latest]
         # 22.19.0 is the engines floor; 22 and 24 track the latest releases.
         node: [22.19.0, 22, 24]
+        exclude:
+          - os: macos-latest
+            node: 22.19.0
+          - os: macos-latest
+            node: 24
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
         with:
