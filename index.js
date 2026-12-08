@@ -10,10 +10,10 @@
 // WARN: the named exports below (`export *`) are the library API, bound to the natively imported
 // modules of the first load. `/reload` does not refresh them; only the default factory's tools are.
 import { createHash } from "node:crypto";
-import { readdirSync, readFileSync } from "node:fs";
+import { readdirSync, readFileSync, realpathSync } from "node:fs";
 import { createRequire } from "node:module";
 import { join, relative } from "node:path";
-import { fileURLToPath } from "node:url";
+import { fileURLToPath, pathToFileURL } from "node:url";
 import { createJiti } from "jiti";
 
 export * from "./src/extension/pi-dispatch-extension.js";
@@ -37,10 +37,36 @@ export function sourceRevision(dir = SRC) {
   return hash.digest("hex").slice(0, 12);
 }
 
+// Resolve host-provided peer packages (typebox) from the extension's own tree in dev/CI,
+// falling back to the host process entrypoint (e.g. Pi) when installed without peers.
+function hostAliases() {
+  const bases = [import.meta.url];
+  if (process.argv[1]) {
+    try { bases.push(pathToFileURL(realpathSync(process.argv[1])).href); } catch {}
+  }
+  for (const base of bases) {
+    try {
+      const req = createRequire(base);
+      return {
+        typebox: req.resolve("typebox"),
+        "typebox/compile": req.resolve("typebox/compile"),
+        "typebox/value": req.resolve("typebox/value"),
+      };
+    } catch {}
+  }
+  return undefined;
+}
+
 // Loads the implementation from disk, never from a module cache.
 export function loadImplementation() {
   const revision = sourceRevision();
-  const jiti = createJiti(import.meta.url, { moduleCache: false, tryNative: false, nativeModules: PACKAGES });
+  const alias = hostAliases();
+  const jiti = createJiti(import.meta.url, {
+    moduleCache: false,
+    tryNative: false,
+    nativeModules: PACKAGES,
+    ...(alias ? { alias } : {}),
+  });
   // Synchronous on purpose: jiti 2 marks it deprecated in favour of jiti.import(), but only the
   // synchronous path transpiles ESM instead of importing it natively.
   const implementation = jiti(IMPLEMENTATION);
