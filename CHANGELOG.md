@@ -6,7 +6,8 @@ Notable changes to this project live here. Format follows [Keep a Changelog](htt
 
 ### Fixed
 
-- Declare `typebox` in `dependencies` instead of `peerDependencies` so `pi install` from GitHub or npm resolves it without relying on Pi's outer `jiti` aliases.
+- Pass Pi's host-provided `typebox` module into the extension's reloadable `jiti` loader via `virtualModules` and keep `typebox` in `peerDependencies`, so `pi install` from GitHub or npm loads without duplicating `typebox` or triggering host-dependency warnings.
+- Preserve the `/dispatch-revision` load counter across reloads in peer-less installs.
 
 ## [0.2.0] - 2026-12-08
 
